@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Safe AI - Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+
+    /* 🌊 NEW AI MEDICAL PALETTE */
+    background:
+        radial-gradient(circle at top left, #052e16, #020617),
+        linear-gradient(135deg, rgba(34,197,94,0.25), rgba(16,185,129,0.15)),
+        url('https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1600');
+
+    background-size: cover;
+    background-position: center;
+}
+
+/*  CARD */
+.login-card {
+    width: 420px;
+    padding: 42px;
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+
+    animation: fadeIn 0.8s ease;
+}
+
+/*  LOGO */
+.logo {
+    width: 92px;
+    height: 92px;
+    margin: auto;
+    margin-bottom: 18px;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #10b981);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-size: 38px;
+
+    box-shadow: 0 10px 30px rgba(64,197,94,0.35);
+}
+
+/* TITLE */
+.login-title {
+    text-align: center;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* INPUTS */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group-text {
+    border: none;
+    background: rgba(255,255,255,0.9);
+    color: #0f172a;
+    border-radius: 14px 0 0 14px;
+}
+
+.form-control {
+    border: none;
+    padding: 12px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 0 14px 14px 0;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+}
+
+/* CHECKBOX */
+.form-check-label {
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+}
+
+/* LINKS */
+.forgot-link {
+    color: #34d399;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    color: #10b981;
+}
+
+/* BUTTON */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    color: white;
+
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(34,197,94,0.25);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">
+        <i class="bi bi-shield-plus"></i>
+    </div>
+
+    <h2 class="login-title">Skin Safe</h2>
+    <p class="subtitle">AI-powered skin analysis system</p>
+
+    <form method="post">
+
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="bi bi-person-fill"></i>
+            </span>
+            <input type="text" name="username" class="form-control" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="bi bi-lock-fill"></i>
+            </span>
+            <input type="password" name="password" class="form-control" placeholder="Password" required>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox">
+                <label class="form-check-label">Remember me</label>
+            </div>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login">Sign in</button>
+
+    </form>
+
+</div>
+
+</body>
+</html> 

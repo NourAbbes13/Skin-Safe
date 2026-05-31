@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse Patient</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #052e16, #020617),
+        linear-gradient(135deg, rgba(34,197,94,0.25), rgba(16,185,129,0.12));
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    /* CARD GLASS */
+    .card-glass {
+      width: 520px;
+      padding: 35px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      color: white;
+      animation: fadeIn 0.6s ease;
+    }
+
+    /* TITLE */
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 20px;
+          color: #a7f3d0;
+
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.12);
+      font-size: 0.85rem;
+      margin-bottom: 25px;
+    }
+
+    /* INPUT STYLE */
+    .form-control {
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      color: #1a1a1a;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.35);
+      background: white;
+    }
+
+    /* BUTTON */
+    .btn-analyze {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #16a34a;
+      color: white;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-analyze:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* ICON */
+    .icon {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 10px;
+      color: #34d399;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-glass">
+
+    <div class="icon">
+      <!-- Medical clipboard SVG icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+      </svg>
+    </div>
+
+    <h2>Analyse patient</h2>
+    <p class="subtitle">Upload une image pour analyse par IA</p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+      <input class="form-control mb-3"
+             type="text"
+             name="name"
+             placeholder="Nom"
+             required>
+
+      <input class="form-control mb-3"
+             type="number"
+             name="age"
+             placeholder="Age"
+             required>
+
+      <input class="form-control mb-4"
+             type="file"
+             name="image"
+             accept="image/*"
+             required>
+
+      <button type="submit" class="btn-analyze">
+        Analyser
+      </button>
+
+    </form>
+
+  </div>
+
+</body>
+</html>

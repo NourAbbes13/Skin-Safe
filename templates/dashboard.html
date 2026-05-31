@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Safe - Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+/*  BACKGROUND */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top left, #052e16, #020617),
+        linear-gradient(135deg, rgba(34,197,94,0.25), rgba(20,185,129,0.12));
+}
+
+/*  NAVBAR GLASS */
+.navbar {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/*  CONTAINER */
+.dashboard-container {
+    max-width: 900px;
+    margin: auto;
+    margin-top: 60px;
+    text-align: center;
+    color: white;
+}
+
+/* TITLE */
+h2 {
+    font-weight: 600;
+    margin-bottom: 35px;
+    letter-spacing: 0.5px;
+}
+
+/*  CARD STYLE */
+.action-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+
+    border-radius: 22px;
+    padding: 30px;
+
+    transition: 0.3s;
+    cursor: pointer;
+
+    color: white;
+    height: 100%;
+}
+
+.action-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    border-color: rgba(14,165,233,0.4);
+}
+
+/* ICON */
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #34d399;
+}
+
+/* BUTTON STYLE INSIDE CARD */
+.btn-custom {
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+
+    padding: 10px 18px;
+    font-weight: 500;
+
+    background: linear-gradient(135deg, #22c55e, #10b981);
+    color: white;
+}
+
+.btn-custom:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(239,68,68,0.15);
+}
+
+/* LOGOUT */
+.btn-logout {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: #fca5a5;
+    border-radius: 10px;
+}
+
+.btn-logout:hover {
+    background: rgba(239,68,68,0.25);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark px-3">
+    <span class="navbar-brand">
+        <i class="bi bi-shield-plus"></i> Skin Safe
+    </span>
+    <a href="/logout" class="btn btn-sm btn-logout">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="dashboard-container">
+
+    <h2>Tableau de Bord</h2>
+
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Predict -->
+            <div class="col-md-6">
+                <div class="action-card">
+                    <div class="icon">
+                        <i class="bi bi-image"></i>
+                    </div>
+                    <h4>Nouvelle Analyse</h4>
+                    <p>Uploader une image pour détecter les anomalies cutanées avec l’IA.</p>
+                    <a href="/predict" class="btn btn-custom">Commencer</a>
+                </div>
+            </div>
+
+            <!-- Patients -->
+            <div class="col-md-6">
+                <div class="action-card">
+                    <div class="icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h4>Patients</h4>
+                    <p>Accéder à la base de données des patients et résultats précédents.</p>
+                    <a href="/patients" class="btn btn-custom">Voir</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
